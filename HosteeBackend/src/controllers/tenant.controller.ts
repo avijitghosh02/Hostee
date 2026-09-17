@@ -4,6 +4,7 @@ import { prisma } from "../config/db";
 import { AppError } from "../utils/appError";
 import { sendResponse } from "../utils/apiResponse";
 import { commonAsyncHandler } from "../utils/asyncHandler";
+import { generateTenantLoginId } from "../utils/tenantLoginId";
 
 // 1. Create a new Hotel Tenant & optional initial Hotel Admin
 export const createTenant = commonAsyncHandler(async (req: Request, res: Response) => {
@@ -42,6 +43,15 @@ export const createTenant = commonAsyncHandler(async (req: Request, res: Respons
     }
   }
 
+  // Check if the ID is available and generate a unique tenant login ID
+  const tenantLoginId = await generateTenantLoginId(name, async (loginId) => {
+    const existingTenant = await prisma.tenant.findUnique({
+      where: { tenant_login_id: loginId },
+    });
+
+    return !existingTenant;
+  });
+
   // If admin details are provided, hash password & create tenant + admin in a single transaction
   let result;
   if (adminEmail && adminPassword && adminName) {
@@ -64,6 +74,7 @@ export const createTenant = commonAsyncHandler(async (req: Request, res: Respons
     result = await prisma.$transaction(async (tx) => {
       const tenant = await tx.tenant.create({
         data: {
+          tenant_login_id: tenantLoginId,
           name,
           slug: formattedSlug,
           customDomain: customDomain || null,
@@ -95,6 +106,7 @@ export const createTenant = commonAsyncHandler(async (req: Request, res: Respons
     // Create tenant without initial admin user
     const tenant = await prisma.tenant.create({
       data: {
+        tenant_login_id: tenantLoginId,
         name,
         slug: formattedSlug,
         customDomain: customDomain || null,

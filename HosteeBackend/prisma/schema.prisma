@@ -41,6 +41,7 @@ enum SubscriptionTier {
 // Master Tenant Model (Represents a Hotel / Client Organization)
 model Tenant {
   id               String           @id @default(uuid())
+  tenant_login_id  String           @unique
   name             String
   slug             String           @unique // e.g. "hotel1", "grand-view"
   customDomain     String?          @unique

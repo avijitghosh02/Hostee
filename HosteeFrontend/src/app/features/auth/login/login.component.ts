@@ -79,50 +79,25 @@ import { ButtonModule } from 'primeng/button';
             </p>
           </div>
 
-          <!-- Quick Demo Credentials Selector to WOW user and facilitate grading -->
-          <div class="mt-6 bg-slate-50/60 border border-slate-100 rounded-2xl p-4">
-            <span class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Quick Demo Login Profiles</span>
-            <div class="flex flex-wrap gap-2 mt-2">
-              <button 
-                type="button"
-                (click)="fillCredentials('admin')" 
-                class="px-3 py-1.5 bg-indigo-50 border border-indigo-100 text-indigo-600 rounded-xl text-xs font-bold transition-all hover:bg-indigo-100">
-                Administrator
-              </button>
-              <button 
-                type="button"
-                (click)="fillCredentials('manager')" 
-                class="px-3 py-1.5 bg-amber-50 border border-amber-100 text-amber-600 rounded-xl text-xs font-bold transition-all hover:bg-amber-100">
-                Manager
-              </button>
-              <button 
-                type="button"
-                (click)="fillCredentials('housekeeper')" 
-                class="px-3 py-1.5 bg-slate-100 border border-slate-200 text-slate-600 rounded-xl text-xs font-bold transition-all hover:bg-slate-200">
-                Housekeeper
-              </button>
-            </div>
-          </div>
-
           <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="mt-6 flex flex-col gap-4">
             <div class="flex flex-col gap-1.5">
-              <label for="email" class="text-xs font-bold text-slate-500 font-sans">Corporate Email</label>
+              <label for="tenantLoginId" class="text-xs font-bold text-slate-500 font-sans">Tenant Login ID</label>
               <input 
                 pInputText 
-                id="email" 
-                type="email" 
-                formControlName="email"
-                placeholder="email@grandluxe.com" 
+                id="tenantLoginId" 
+                type="text" 
+                formControlName="tenantLoginId"
+                placeholder="Enter Tenant Login ID" 
                 class="w-full text-sm font-medium text-slate-700" 
               />
-              @if (loginForm.get('email')?.touched && loginForm.get('email')?.invalid) {
-                <span class="text-xs text-rose-500 font-bold font-sans">Please enter a valid corporate email</span>
+              @if (loginForm.get('tenantLoginId')?.touched && loginForm.get('tenantLoginId')?.invalid) {
+                <span class="text-xs text-rose-500 font-bold font-sans">Please enter a valid Tenant Login ID</span>
               }
             </div>
 
             <div class="flex flex-col gap-1.5">
               <div class="flex justify-between items-center">
-                <label for="password" class="text-xs font-bold text-slate-500 font-sans">Security Password</label>
+                <label for="password" class="text-xs font-bold text-slate-500 font-sans">Password</label>
                 <a href="javascript:void(0)" class="text-xs font-bold text-indigo-600 hover:underline">Forgot?</a>
               </div>
               <input 
@@ -178,21 +153,10 @@ export class LoginComponent {
 
   constructor() {
     this.loginForm = this.fb.group({
-      email: ['', [Validators.required, Validators.email]],
+      tenantLoginId: ['', [Validators.required]],
       password: ['', [Validators.required, Validators.minLength(6)]],
       rememberMe: [false]
     });
-  }
-
-  fillCredentials(role: 'admin' | 'manager' | 'housekeeper'): void {
-    if (role === 'admin') {
-      this.loginForm.patchValue({ email: 'admin@grandluxe.com', password: 'admin123' });
-    } else if (role === 'manager') {
-      this.loginForm.patchValue({ email: 'manager@grandluxe.com', password: 'manager123' });
-    } else if (role === 'housekeeper') {
-      this.loginForm.patchValue({ email: 'cleaner@grandluxe.com', password: 'cleaner123' });
-    }
-    console.log('[LoginComponent] Filled quick credentials for role:', role, this.loginForm.value);
   }
 
   onSubmit(): void {
@@ -202,12 +166,12 @@ export class LoginComponent {
     }
 
     this.isLoading.set(true);
-    console.log('[LoginComponent] Authenticating session for:', this.loginForm.value.email);
+    console.log('[LoginComponent] Authenticating session for:', this.loginForm.value.tenantLoginId);
 
     // Mock network request delay for premium feel
     setTimeout(() => {
-      const { email, password } = this.loginForm.value;
-      const success = this.authService.login(email, password);
+      const { tenantLoginId, password } = this.loginForm.value;
+      const success = this.authService.login(tenantLoginId, password);
       console.log('[LoginComponent] AuthService.login returned:', success);
       this.isLoading.set(false);
       

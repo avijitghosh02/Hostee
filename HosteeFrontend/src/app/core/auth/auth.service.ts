@@ -25,10 +25,10 @@ export class AuthService {
     this.restoreSession();
   }
 
-  login(email: string, password: string): boolean {
-    console.log('[AuthService] Initiating login for:', email);
+  login(tenantLoginId: string, password: string): boolean {
+    console.log('[AuthService] Initiating login for:', tenantLoginId);
     // Premium Mock Auth Credentials check
-    if (email === 'admin@grandluxe.com' && password === 'admin123') {
+    if (tenantLoginId === 'ADM123' && password === 'admin123') {
       const profile: UserProfile = {
         id: 'usr-101',
         name: 'Alexander Mercer',
@@ -42,7 +42,7 @@ export class AuthService {
       this.toast.showSuccess('Welcome Back', `Logged in as ${profile.name}`);
       this.router.navigate(['/dashboard']);
       return true;
-    } else if (email === 'manager@grandluxe.com' && password === 'manager123') {
+    } else if (tenantLoginId === 'MGR456' && password === 'manager123') {
       const profile: UserProfile = {
         id: 'usr-102',
         name: 'Sophie Dubois',
@@ -55,7 +55,7 @@ export class AuthService {
       this.toast.showSuccess('Welcome Back', `Logged in as ${profile.name}`);
       this.router.navigate(['/dashboard']);
       return true;
-    } else if (email === 'cleaner@grandluxe.com' && password === 'cleaner123') {
+    } else if (tenantLoginId === 'CLN789' && password === 'cleaner123') {
       const profile: UserProfile = {
         id: 'usr-103',
         name: 'Marcus Brody',
@@ -70,7 +70,7 @@ export class AuthService {
       return true;
     }
 
-    this.toast.showError('Authentication Failed', 'Invalid email or password');
+    this.toast.showError('Authentication Failed', 'Invalid Tenant Login ID or password');
     return false;
   }
 
