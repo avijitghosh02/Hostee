@@ -1,0 +1,147 @@
+# ==============================================================================
+# Hostee Monorepo — Root .gitignore
+# Stack: Go Microservices + Node.js/Express + Angular 21 + Docker/PostgreSQL/Redis
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. Secrets, Credentials & Environment Files
+# ------------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+!.env.template
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.secret
+secrets/
+
+# ------------------------------------------------------------------------------
+# 2. Go (Microservices & Shared Packages)
+# ------------------------------------------------------------------------------
+# Compiled binaries, shared objects & test executables
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+bin/
+
+# Go coverage & profiling artifacts
+coverage.txt
+coverage.html
+*.coverprofile
+*.prof
+
+# Local Go workspace & Air hot-reload temp artifacts
+go.work
+go.work.sum
+tmp/
+
+# ------------------------------------------------------------------------------
+# 3. Node.js, TypeScript & Prisma
+# ------------------------------------------------------------------------------
+node_modules/
+jspm_packages/
+dist/
+build/
+out/
+*.tsbuildinfo
+*.tgz
+.npm/
+.pnpm-store/
+.eslintcache
+.node_repl_history
+
+# Package manager debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Prisma generated clients
+prisma/generated/
+
+# ------------------------------------------------------------------------------
+# 4. Angular & Frontend Tooling
+# ------------------------------------------------------------------------------
+.angular/
+out-tsc/
+bazel-out/
+coverage/
+__screenshots__/
+playwright-report/
+test-results/
+testem.log
+libpeerconnection.log
+typings/
+.sass-cache/
+
+# ------------------------------------------------------------------------------
+# 5. Docker, Local Databases & Runtime Data
+# ------------------------------------------------------------------------------
+docker-compose.override.yml
+pgdata/
+postgres_data/
+redis_data/
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# ------------------------------------------------------------------------------
+# 6. Logs & Temporary Files
+# ------------------------------------------------------------------------------
+logs/
+*.log
+temp/
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+
+# ------------------------------------------------------------------------------
+# 7. IDEs & Editors
+# ------------------------------------------------------------------------------
+.idea/
+*.iml
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+.history/
+
+# VS Code: ignore local state, preserve shared workspace config
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/settings.json
+!.vscode/tasks.json
+
+# ------------------------------------------------------------------------------
+# 8. AI Agent & Local Assistant Metadata
+# ------------------------------------------------------------------------------
+.agents/
+.claude/
+.windsurf/
+skills-lock.json
+
+# ------------------------------------------------------------------------------
+# 9. OS Metadata
+# ------------------------------------------------------------------------------
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+Thumbs.db
+ehthumbs.db
+Desktop.ini
